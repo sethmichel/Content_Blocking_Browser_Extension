@@ -4,8 +4,9 @@
  * Everything is gated on html[data-cb-fb="on"], which content.js sets at
  * document_start and removes when Facebook is switched off in the popup.
  *
- * The home feed ends after 10 posts. The post box, stories, both side columns and
- * every other page are kept.
+ * The home feed ends after 10 posts, and every Reels page (/reel/ID, /reels/...)
+ * renders blank. The post box, stories, both side columns and every other page are
+ * kept.
  *
  * Facebook's class names are generated and change constantly, so nothing here uses
  * them. Each post is a div[aria-posinset] - its place in the feed, there for screen
@@ -37,5 +38,32 @@ html[data-cb-fb="on"] [data-cb-last]::after {
   padding: 32px 0;
   text-align: center;
   font-size: 15px;
+  color: #8a8d91;
+}
+
+/* ================================================================== REELS == */
+
+/*
+ * Matched on the URL (data-cb-path, kept in sync by content.js) rather than on the
+ * Reels button, so it holds however Facebook reshuffles its sidebar, and catches a
+ * reel opened from a post, a link or a message just the same.
+ *
+ * The page is blanked in place, keeping only the top bar (role="banner") so you can
+ * get back out: every element that isn't the banner, inside it, or one of its
+ * ancestors is hidden. Hiding the player doesn't stop its audio; content.js pauses
+ * and mutes it.
+ */
+html[data-cb-fb="on"]:is([data-cb-path^="/reel/"], [data-cb-path^="/reels/"], [data-cb-path="/reel"], [data-cb-path="/reels"])
+  body *:not([role="banner"], [role="banner"] *, :has([role="banner"])) {
+  display: none !important;
+}
+
+html[data-cb-fb="on"]:is([data-cb-path^="/reel/"], [data-cb-path^="/reels/"], [data-cb-path="/reel"], [data-cb-path="/reels"])
+  body::after {
+  content: "Reels are blocked.";
+  display: block;
+  padding: 120px 0;
+  text-align: center;
+  font: 15px system-ui, sans-serif;
   color: #8a8d91;
 }

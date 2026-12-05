@@ -12,7 +12,7 @@
  * data-cb-ok, the posts past the end data-cb-hide, and the end of the feed plus
  * its ancestors data-cb-end.
  *
- * The Reels tab plays 10 reels, then is blocked until there has been a 10 minute
+ * The Reels tab plays 10 reels, then is blocked until there has been a 5 hour
  * break. A reel sent in a message opens at /p/... and is never touched.
  */
 

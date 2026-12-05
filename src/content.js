@@ -55,6 +55,10 @@
   const INSTAGRAM_HOME = /^\/$/;
   const FACEBOOK_HOME = /^\/(home\.php)?$/;
 
+  // Facebook Reels: "/reel/ID" for each reel, "/reels/..." for the Reels tab.
+  // Matched on the URL rather than on the sidebar button, which moves around.
+  const FACEBOOK_REEL = /^\/reels?(\/|$)/;
+
   // How many posts each home feed shows before it ends. Counted afresh on every
   // page load.
   const FEED_CAP = { instagram: 10, facebook: 10 };
@@ -76,7 +80,7 @@
   // go without counting a new one before the count starts over. Kept in storage,
   // so reloading the page or opening another tab doesn't reset it.
   const REELS_CAP = 10;
-  const REELS_BREAK = 10 * 60 * 1000;
+  const REELS_BREAK = 5 * 60 * 60 * 1000;
   const REELS_KEY = "instagramReels"; // { seen: [shortcode, ...], last: ms }
 
   // "ok" or "over" on <html> while on the Reels tab; unset while the count is still
@@ -131,6 +135,7 @@
 
     markLocation(root);
     if (SITE === "youtube") silence(() => isShorts(location.pathname));
+    if (SITE === "facebook") blockFacebookReels(root);
     watchLocation(root);
     if (SITE === "amazon") hideBranchesOutsideNavbar(root);
     if (SITE === "linkedin") hideRailModules(root);
@@ -174,6 +179,10 @@
 
   function isShorts(path) {
     return path.startsWith("/shorts");
+  }
+
+  function isFacebookReel(path) {
+    return FACEBOOK_REEL.test(path);
   }
 
   function markLocation(root) {
@@ -254,6 +263,19 @@
       hush: () => document.querySelectorAll("video").forEach(hushOne),
       release,
     };
+  }
+
+  /*
+   * facebook.css blanks every /reel/ and /reels/ page. Stop the audio too, and
+   * pause a feed video that was already playing when a click opened its reel.
+   */
+  function blockFacebookReels(root) {
+    const blocked = () =>
+      root.getAttribute(FLAG_ATTR) === "on" && isFacebookReel(location.pathname);
+    const quiet = silence(blocked);
+    NAV_HOOKS.push(() => {
+      if (blocked()) quiet.hush();
+    });
   }
 
   /* ------------------------------------------------------------------ amazon */

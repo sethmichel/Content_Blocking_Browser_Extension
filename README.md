@@ -28,12 +28,13 @@ per site; flipping a switch takes effect immediately in every open tab.
 | Amazon home | Everything below the top menus | Search bar, category row, account, orders, cart, hamburger menu |
 | LinkedIn feed | Posts, the "Start a post" box, LinkedIn News, Today's puzzles | Top nav, left profile card, footer links, messaging |
 | Instagram home | Every post after the 10th, or after "You're all caught up" if that comes first, including the suggested posts below it | Stories, the first posts, left nav, right column |
-| Instagram Reels tab | Every reel after the 10th, until 10 minutes have passed since the last one counted | Reels sent in messages, which open as `/p/…` and are never counted |
+| Instagram Reels tab | Every reel after the 10th, until 5 hours have passed since the last one counted | Reels sent in messages, which open as `/p/…` and are never counted |
 | Facebook home | Every post after the 10th | Post box, stories, the first posts, both side columns |
+| Facebook Reels | `/reel/…` and `/reels/…` pages render blank and stay silent, however you got there | The top bar, so you can navigate away |
 
 Amazon search results and product pages are untouched, as are LinkedIn profiles,
 search, jobs and messaging, and every Instagram and Facebook page other than the
-home feed and Instagram's Reels tab. The post count starts over on every page load;
+home feed, Instagram's Reels tab and Facebook's Reels pages. The post count starts over on every page load;
 change it in `FEED_CAP` at the top of `src/content.js`. The reel count is kept in
 extension storage, so reloading or opening a new tab doesn't reset it; change it in
 `REELS_CAP` and `REELS_BREAK`.
